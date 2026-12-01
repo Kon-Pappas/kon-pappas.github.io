@@ -58,18 +58,24 @@
 
         /* Κάρτα συνόλου (live-greekpower) σε όλο το πλάτος */
         .card.hero { grid-column: 1 / -1; min-height: 230px; }
+        .card.hero.half { grid-column: auto; }
+        .card.hero.half .card-desc { max-width: none; }
         /* Η εικόνα του Live κρατά λίγο χρώμα, για να φαίνεται το μπλε της σημαίας */
-        .card.hero .card-bg { background-image: url('images/live-bg.jpg'); background-position: center 35%; filter: saturate(.85) contrast(1.05) brightness(.62); opacity: .85; }
+        .card.c-live .card-bg { background-image: url('images/live-bg.jpg'); background-position: center 35%; filter: saturate(.85) contrast(1.05) brightness(.62); opacity: .85; }
         .card.hero .card-content { background: linear-gradient(100deg, rgba(15,23,42,.92) 0%, rgba(15,23,42,.70) 55%, rgba(15,23,42,.35) 100%); }
         .card.hero .card-title { font-size: 1.6rem; }
         .card.hero .card-desc { max-width: 720px; }
         .kicker { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--a); margin-bottom: .5rem; }
 
+        .card .card-bg.pattern { background-image: radial-gradient(ellipse at 80% 20%, rgba(247,143,179,.10), transparent 60%), linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px); background-size: auto, 32px 32px, 32px 32px; filter: none; opacity: 1; }
         .c-live  { --a: #cbd5e1; }  /* πλατίνα */
         .c-bess  { --a: #34d399; }  /* emerald */
         .c-gas   { --a: #60a5fa; }  /* μπλε */
         .c-flows { --a: #22d3ee; }  /* cyan */
-        .c-hydro { --a: #a78bfa; }  /* μωβ */
+        .c-hydro { --a: #a78bfa; }
+        .c-dam   { --a: #f78fb3; }
+        /* Ίδια λογική με τις άλλες κάρτες (γκρι), φωτεινότητα ίση με του Live */
+        .card.c-dam .card-bg { background-image: url('images/dam-bg.jpg'); background-position: center 40%; filter: grayscale(100%) contrast(.9) brightness(.85); opacity: .7; }  /* μωβ */
 
         footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); text-align: center; }
         .f-note { color: var(--muted); font-size: .85rem; line-height: 1.55; max-width: 700px; margin: 0 auto 1rem; }
@@ -96,6 +102,7 @@
             .card:hover { transform: none; }
             .card-content { padding: .8rem 2.4rem .8rem .95rem; justify-content: center; background: linear-gradient(90deg, rgba(15,23,42,.94) 0%, rgba(15,23,42,.80) 70%, rgba(15,23,42,.55) 100%); }
             .card-title { font-size: 1.02rem; margin-bottom: .15rem; display: flex; align-items: baseline; gap: .5rem; }
+            .card-title .last { align-self: center; position: relative; top: -1px; }
             .mtime { display: inline; margin-left: auto; font-size: .68rem; font-weight: 500; color: var(--muted); white-space: nowrap; text-shadow: none; }
             .card-short { display: block; color: var(--soft); font-size: .8rem; line-height: 1.35; }
             .card::after { content: "\203A"; position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); z-index: 3; font-size: 1.6rem; line-height: 1; color: var(--a); }
@@ -144,13 +151,23 @@
     </header>
 
     <main class="grid">
-        <a href="./live-greekpower/" data-k="live" class="card hero c-live">
+        <a href="./live-greekpower/" data-k="live" class="card hero half c-live">
             <div class="card-bg"></div>
             <div class="card-content">
-                <div class="kicker"><span data-t="liveKick"></span><span class="last" data-t="last"></span></div>
+                <div class="kicker"><span data-t="liveKick2"></span> · <span data-t="liveKick"></span><span class="last" data-t="last"></span></div>
                 <h2 class="card-title"><span>Greek Power Live</span><span class="mtime"></span></h2>
                 <p class="card-desc" data-t="liveDesc"></p><p class="card-short" data-t="liveShort"></p>
                 <div class="card-foot"><span class="cadence"><span data-t="hourly"></span><span class="upd"></span></span><span class="open" data-t="open"></span></div>
+            </div>
+        </a>
+
+        <a href="./dam-isp1-dashboard/" data-k="dam" class="card hero half c-dam">
+            <div class="card-bg"></div>
+            <div class="card-content">
+                <div class="kicker"><span data-t="damKick"></span></div>
+                <h2 class="card-title"><span data-t="damT"></span><span class="last" data-t="last"></span><span class="mtime"></span></h2>
+                <p class="card-desc" data-t="damDesc"></p><p class="card-short" data-t="damShort"></p>
+                <div class="card-foot"><span class="cadence"><span data-t="twice"></span><span class="upd"></span></span><span class="open" data-t="open"></span></div>
             </div>
         </a>
 
@@ -229,6 +246,11 @@ const T = {
     gasShort: 'Overview\u00a0· Economics\u00a0· Monthly\u00a0analytics\u00a0· Constraints\u00a0· Review',
     flowsShort: 'Daily\u00a0· Hourly\u00a0· Arbitrage\u00a0· MTD\u00a0· By\u00a0country\u00a0· Interconnector\u00a0day',
     hydroShort: 'Rivers\u00a0· Stored\u00a0energy\u00a0· Pumping\u00a0· Water\u00a0balance\u00a0· Kastraki',
+    damKick: 'Tomorrow', damT: 'DAM vs ISP1',
+    damDesc: 'What the day-ahead market decided for tomorrow, and what ADMIE changed in its first schedule (ISP1): thermal units, constraints, borders and Crete.',
+    damShort: 'At\u00a0a\u00a0glance\u00a0· ADMIE\u00a0reshuffle\u00a0· Thermal\u00a0· Borders\u00a0&\u00a0Crete\u00a0· History',
+    twice: 'Updated twice a day',
+    liveKick2: 'Today',
     last: 'Last visited',
     instTitle: 'Install Greek Energy',
     instAndroid: 'Full screen, no browser bar, one tap from your home screen.',
@@ -260,6 +282,11 @@ const T = {
     gasShort: 'Επισκόπηση\u00a0· Οικονομικά\u00a0· Μηνιαία\u00a0ανάλυση\u00a0· Περιορισμοί\u00a0· Ανασκόπηση',
     flowsShort: 'Ημερήσια\u00a0· Ωριαία\u00a0· Arbitrage\u00a0· Μηνιαία\u00a0· Ανά\u00a0χώρα\u00a0· Ημέρα\u00a0διασυνδέσεων',
     hydroShort: 'Ποτάμια\u00a0· Αποθηκευμένη\u00a0ενέργεια\u00a0· Άντληση\u00a0· Ισοζύγιο\u00a0νερού\u00a0· Καστράκι',
+    damKick: 'Το αύριο', damT: 'DAM vs ISP1',
+    damDesc: 'Τι αποφάσισε η αγορά επόμενης ημέρας για αύριο και τι άλλαξε ο ΑΔΜΗΕ στον πρώτο προγραμματισμό (ISP1): θερμικά, περιορισμοί, σύνορα και Κρήτη.',
+    damShort: 'Με\u00a0μια\u00a0ματιά\u00a0· Αλλαγές\u00a0ΑΔΜΗΕ\u00a0· Θερμικά\u00a0· Σύνορα\u00a0&\u00a0Κρήτη\u00a0· Ιστορικό',
+    twice: 'Δύο ενημερώσεις την ημέρα',
+    liveKick2: 'Σήμερα',
     last: 'Τελευταία επίσκεψη',
     instTitle: 'Εγκατάσταση του Greek Energy',
     instAndroid: 'Πλήρης οθόνη, χωρίς μπάρα, με ένα πάτημα από την αρχική οθόνη.',
@@ -286,9 +313,11 @@ const SRC = {
   bess:  ['./bess-dashboard-v2/data/meta.json', d => d.fetched, 36],
   gas:   ['./gas-power-dashboard-v2/data/meta.json', d => d.fetched, 36],
   flows: ['./power-flows-dashboard/data/meta.json', d => d.fetched, 36],
-  hydro: ['./bighydro-dashboard/data/meta.json', d => d.fetched, 36]
+  hydro: ['./bighydro-dashboard/data/meta.json', d => d.fetched, 36],
+  dam:   ['./dam-isp1-dashboard/data/meta.json', d => d.last_update, 30, d => d.next_update]   // 4ο: επόμενη προγραμματισμένη ενημέρωση
 };
 const UPD = {};   // κλειδί → Date
+const NEXT = {};  // κλειδί → Date της επόμενης προγραμματισμένης ενημέρωσης (όπου υπάρχει)
 function fmtUpd(dt) {
   // ώρα Ελλάδας, π.χ. «14 Νοε, 07:05» / «14 Nov, 07:05»
   const loc = lang === 'el' ? 'el-GR' : 'en-GB';
@@ -309,7 +338,8 @@ function renderUpd() {
   Object.keys(UPD).forEach(k => {
     const card = document.querySelector('.card[data-k="' + k + '"]');
     if (!card) return;
-    const stale = (Date.now() - UPD[k]) / 3600000 > SRC[k][2];
+    // Με next_update: καθυστέρηση = πέρασε πάνω από 1 ώρα από την επόμενη ενημέρωση. Αλλιώς: σταθερό όριο ωρών.
+    const stale = NEXT[k] ? Date.now() - NEXT[k] > 3600000 : (Date.now() - UPD[k]) / 3600000 > SRC[k][2];
     card.classList.toggle('is-stale', stale);
     const mt = card.querySelector('.mtime');
     if (mt) mt.textContent = (stale ? '\u26A0 ' : '') + fmtShort(UPD[k]);
@@ -318,10 +348,14 @@ function renderUpd() {
     el.title = stale ? T[lang].stale : '';
   });
 }
-Object.entries(SRC).forEach(([k, [url, pick]]) => {
+Object.entries(SRC).forEach(([k, [url, pick, , pickNext]]) => {
   fetch(url, { cache: 'no-store' })
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { const dt = new Date(pick(d)); if (!isNaN(dt)) { UPD[k] = dt; renderUpd(); } })
+    .then(d => {
+      const dt = new Date(pick(d));
+      if (pickNext) { const nx = new Date(pickNext(d)); if (!isNaN(nx)) NEXT[k] = nx; }
+      if (!isNaN(dt)) { UPD[k] = dt; renderUpd(); }
+    })
     .catch(() => { /* χωρίς ένδειξη: μένει μόνο η συχνότητα */ });
 });
 
