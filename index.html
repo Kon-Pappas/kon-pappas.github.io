@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Greek Energy Market Hub · Konstantinos Pappas</title>
-    <meta name="description" content="Independent analytics of the Greek electricity and gas markets from public ADMIE/IPTO, ENTSO-E and HEnEx data: system balance, BESS, gas-to-power, cross-border flows and hydro.">
+    <meta name="description" content="Independent analytics of the Greek electricity and gas markets from public ADMIE/IPTO and ENTSO-E data: system balance, BESS, gas-to-power, cross-border flows and hydro.">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#0f172a">
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
@@ -74,6 +74,18 @@
         .c-flows { --a: #22d3ee; }  /* cyan */
         .c-hydro { --a: #a78bfa; }
         .c-dam   { --a: #f78fb3; }
+        /* Κάρτα «Υπό αναθεώρηση»: χωρίς link, χωρίς ανάγνωση δεδομένων, ξεθωριασμένη, με σφραγίδα */
+        .card.is-closed { cursor: default; }
+        .card.is-closed:hover { transform: none; border-color: var(--border); box-shadow: none; }
+        .card.is-closed:hover .card-bg { transform: none; }
+        .card.is-closed .card-bg { opacity: .35 !important; }
+        .card.is-closed .card-content { opacity: .55; }
+        .card.is-closed::after { display: none !important; }
+        .stamp { position: absolute; z-index: 4; right: 1.6rem; top: 50%; transform: translateY(-50%) rotate(-9deg);
+                 border: 3px double var(--a); color: var(--a); border-radius: 6px; padding: .45rem .9rem;
+                 font-size: .95rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; line-height: 1.25;
+                 text-align: center; background: rgba(15,23,42,.55); box-shadow: 0 0 0 1px rgba(247,143,179,.15) inset; pointer-events: none; }
+        @media (max-width: 640px) { .stamp { right: .9rem; font-size: .72rem; padding: .3rem .6rem; border-width: 3px; } }
         /* Ίδια λογική με τις άλλες κάρτες (γκρι), φωτεινότητα ίση με του Live */
         .card.c-dam .card-bg { background-image: url('images/dam-bg.jpg'); background-position: center 40%; filter: grayscale(100%) contrast(.9) brightness(.85); opacity: .7; }  /* μωβ */
 
@@ -161,15 +173,16 @@
             </div>
         </a>
 
-        <a href="./dam-isp1-dashboard/" data-k="dam" class="card hero half c-dam">
+        <div data-k="dam" class="card hero half c-dam is-closed" aria-disabled="true">
             <div class="card-bg"></div>
             <div class="card-content">
                 <div class="kicker"><span data-t="damKick"></span></div>
-                <h2 class="card-title"><span data-t="damT"></span><span class="last" data-t="last"></span><span class="mtime"></span></h2>
+                <h2 class="card-title"><span data-t="damT"></span></h2>
                 <p class="card-desc" data-t="damDesc"></p><p class="card-short" data-t="damShort"></p>
-                <div class="card-foot"><span class="cadence"><span data-t="twice"></span><span class="upd"></span></span><span class="open" data-t="open"></span></div>
+                <div class="card-foot"><span class="cadence"><span data-t="closedNote"></span></span></div>
             </div>
-        </a>
+            <div class="stamp" data-t="closedStamp"></div>
+        </div>
 
         <div class="section-label" data-t="deep"></div>
 
@@ -232,18 +245,18 @@
 const T = {
   en: {
     h1: 'Greek Energy Market Hub',
-    sub: 'Independent analytics of the Greek electricity and gas markets, built from public ADMIE/IPTO, ENTSO-E and HEnEx data.',
+    sub: 'Independent analytics of the Greek electricity and gas markets, built from public ADMIE/IPTO and ENTSO-E data.',
     liveKick: 'The whole system',
     liveDesc: 'Where each hour’s energy came from and where it went: generation mix, demand, cross-border flows, BESS and pumping, and the day-ahead price. Plus a daily cross-check of clean generation against metered data, and all-time records.',
     deep: 'Deep dives',
     bessT: 'BESS', bessDesc: 'Battery storage: scheduled (ISP) against actual (SCADA) operation per unit, round-trip efficiency, monthly impact on the RES surplus, day-ahead arbitrage and fleet capacity.',
-    gasT: 'Gas-to-Power', gasDesc: 'Gas-fired plants: scheduled against actual generation, efficiency class, SRMC and cost from the HGSIDA gas price and CO₂, and generation driven by grid constraints.',
+    gasT: 'Gas-to-Power', gasDesc: 'Gas-fired plants: scheduled against actual generation, daily efficiency per unit, monthly analytics, and generation driven by grid constraints and surplus.',
     flowsT: 'Power Flows', flowsDesc: 'Interconnections with Albania, Bulgaria, Italy, North Macedonia and Turkey: scheduled against actual flows, hourly profiles with prices, daily and month-to-date cash position.',
     hydroT: 'Hydro & Reservoirs', hydroDesc: 'Reservoir levels, generation by river and cascade, pumped storage, a stored-energy estimate calibrated to ENTSO-E, and the water balance of each river.',
     subShort: 'Greek electricity & gas, from public data',
     liveShort: 'Hourly\u00a0· Daily\u00a0· Clean\u00a0energy\u00a0· Analysis\u00a0· Records',
     bessShort: 'Daily\u00a0· Impact\u00a0· Surplus\u00a0· Arbitrage\u00a0· Capacity\u00a0· Monitoring',
-    gasShort: 'Overview\u00a0· Economics\u00a0· Monthly\u00a0analytics\u00a0· Constraints\u00a0· Review',
+    gasShort: 'Overview\u00a0· Efficiency\u00a0· Monthly\u00a0analytics\u00a0· Constraints\u00a0· Review',
     flowsShort: 'Daily\u00a0· Hourly\u00a0· Arbitrage\u00a0· MTD\u00a0· By\u00a0country\u00a0· Interconnector\u00a0day',
     hydroShort: 'Rivers\u00a0· Stored\u00a0energy\u00a0· Pumping\u00a0· Water\u00a0balance\u00a0· Kastraki',
     damKick: 'Tomorrow', damT: 'DAM vs ISP1',
@@ -251,6 +264,8 @@ const T = {
     damShort: 'At\u00a0a\u00a0glance\u00a0· ADMIE\u00a0reshuffle\u00a0· Thermal\u00a0· Borders\u00a0&\u00a0Crete\u00a0· History',
     twice: 'Updated twice a day',
     liveKick2: 'Today',
+    closedStamp: 'Under review',
+    closedNote: 'Temporarily unavailable',
     last: 'Last visited',
     instTitle: 'Install Greek Energy',
     instAndroid: 'Full screen, no browser bar, one tap from your home screen.',
@@ -261,25 +276,25 @@ const T = {
     lastUpd: 'last',
     stale: 'Delayed update',
     hourly: 'Updated hourly', daily: 'Updated daily', open: 'Open →',
-    note: 'An independent, continuously evolving project, built and maintained by a single analyst. Not affiliated with ADMIE/IPTO, ENTSO-E or HEnEx.',
+    note: 'An independent, continuously evolving project, built and maintained by a single analyst. Not affiliated with ADMIE/IPTO or ENTSO-E.',
     name: 'Konstantinos Pappas | Energy Market Analyst',
     role: 'Business Operations & Risk Management | Data Insights on Energy Transition & Grid Stability',
     copy: '© 2026 Konstantinos Pappas · Hosted on GitHub Pages'
   },
   el: {
     h1: 'Greek Energy Market Hub',
-    sub: 'Ανεξάρτητη ανάλυση των ελληνικών αγορών ηλεκτρισμού και φυσικού αερίου, από δημόσια δεδομένα ΑΔΜΗΕ, ENTSO-E και HEnEx.',
+    sub: 'Ανεξάρτητη ανάλυση των ελληνικών αγορών ηλεκτρισμού και φυσικού αερίου, από δημόσια δεδομένα ΑΔΜΗΕ και ENTSO-E.',
     liveKick: 'Το σύστημα συνολικά',
     liveDesc: 'Από πού ήρθε η ενέργεια κάθε ώρας και πού πήγε: μείγμα παραγωγής, ζήτηση, διασυνοριακές ροές, μπαταρίες και άντληση, τιμή επόμενης ημέρας. Επιπλέον, καθημερινή διασταύρωση της καθαρής παραγωγής με τις μετρήσεις, και ρεκόρ.',
     deep: 'Σε βάθος',
     bessT: 'BESS', bessDesc: 'Αποθήκευση με μπαταρίες: προγραμματισμός (ISP) έναντι πραγματικής λειτουργίας (SCADA) ανά μονάδα, απόδοση κύκλου, μηνιαία επίδραση στο πλεόνασμα ΑΠΕ, arbitrage επόμενης ημέρας και ισχύς στόλου.',
-    gasT: 'Gas-to-Power', gasDesc: 'Μονάδες φυσικού αερίου: προγραμματισμένη έναντι πραγματικής παραγωγής, κλάση απόδοσης, SRMC και κόστος από την τιμή HGSIDA και το CO₂, και παραγωγή λόγω περιορισμών δικτύου.',
+    gasT: 'Gas-to-Power', gasDesc: 'Μονάδες φυσικού αερίου: προγραμματισμένη έναντι πραγματικής παραγωγής, ημερήσια απόδοση ανά μονάδα, μηνιαία ανάλυση, και παραγωγή λόγω περιορισμών δικτύου και πλεονάσματος.',
     flowsT: 'Διασυνοριακές ροές', flowsDesc: 'Διασυνδέσεις με Αλβανία, Βουλγαρία, Ιταλία, Βόρεια Μακεδονία και Τουρκία: προγραμματισμένες έναντι πραγματικών ροών, ωριαία προφίλ με τιμές, ημερήσια και μηνιαία ταμειακή θέση.',
     hydroT: 'Υδροηλεκτρικά & ταμιευτήρες', hydroDesc: 'Στάθμες ταμιευτήρων, παραγωγή ανά ποταμό και καταρράκτη, άντληση, αποθηκευμένη ενέργεια βαθμονομημένη στο ENTSO-E, και ισοζύγιο νερού ανά ποταμό.',
     subShort: 'Ηλεκτρισμός & αέριο στην Ελλάδα, από δημόσια δεδομένα',
     liveShort: 'Ωριαία\u00a0· Ημερήσια\u00a0· Καθαρή\u00a0ενέργεια\u00a0· Ανάλυση\u00a0· Ρεκόρ',
     bessShort: 'Ημερήσια\u00a0· Αντίκτυπος\u00a0· Πλεόνασμα\u00a0· Arbitrage\u00a0· Χωρητικότητα\u00a0· Παρακολούθηση',
-    gasShort: 'Επισκόπηση\u00a0· Οικονομικά\u00a0· Μηνιαία\u00a0ανάλυση\u00a0· Περιορισμοί\u00a0· Ανασκόπηση',
+    gasShort: 'Επισκόπηση\u00a0· Απόδοση\u00a0· Μηνιαία\u00a0ανάλυση\u00a0· Περιορισμοί\u00a0· Ανασκόπηση',
     flowsShort: 'Ημερήσια\u00a0· Ωριαία\u00a0· Arbitrage\u00a0· Μηνιαία\u00a0· Ανά\u00a0χώρα\u00a0· Ημέρα\u00a0διασυνδέσεων',
     hydroShort: 'Ποτάμια\u00a0· Αποθηκευμένη\u00a0ενέργεια\u00a0· Άντληση\u00a0· Ισοζύγιο\u00a0νερού\u00a0· Καστράκι',
     damKick: 'Το αύριο', damT: 'DAM vs ISP1',
@@ -287,6 +302,8 @@ const T = {
     damShort: 'Με\u00a0μια\u00a0ματιά\u00a0· Αλλαγές\u00a0ΑΔΜΗΕ\u00a0· Θερμικά\u00a0· Σύνορα\u00a0&\u00a0Κρήτη\u00a0· Ιστορικό',
     twice: 'Δύο ενημερώσεις την ημέρα',
     liveKick2: 'Σήμερα',
+    closedStamp: 'Υπό αναθεώρηση',
+    closedNote: 'Προσωρινά μη διαθέσιμο',
     last: 'Τελευταία επίσκεψη',
     instTitle: 'Εγκατάσταση του Greek Energy',
     instAndroid: 'Πλήρης οθόνη, χωρίς μπάρα, με ένα πάτημα από την αρχική οθόνη.',
@@ -297,7 +314,7 @@ const T = {
     lastUpd: 'τελευταία',
     stale: 'Καθυστέρηση ενημέρωσης',
     hourly: 'Ωριαία ενημέρωση', daily: 'Καθημερινή ενημέρωση', open: 'Άνοιγμα →',
-    note: 'Ανεξάρτητο έργο που εξελίσσεται συνεχώς, από έναν αναλυτή. Χωρίς σχέση με ΑΔΜΗΕ, ENTSO-E ή HEnEx.',
+    note: 'Ανεξάρτητο έργο που εξελίσσεται συνεχώς, από έναν αναλυτή. Χωρίς σχέση με ΑΔΜΗΕ ή ENTSO-E.',
     name: 'Konstantinos Pappas | Αναλυτής Αγοράς Ενέργειας',
     role: 'Business Operations & Risk Management | Data Insights on Energy Transition & Grid Stability',
     copy: '© 2026 Konstantinos Pappas · Φιλοξενία στο GitHub Pages'
@@ -313,8 +330,7 @@ const SRC = {
   bess:  ['./bess-dashboard-v2/data/meta.json', d => d.fetched, 36],
   gas:   ['./gas-power-dashboard-v2/data/meta.json', d => d.fetched, 36],
   flows: ['./power-flows-dashboard/data/meta.json', d => d.fetched, 36],
-  hydro: ['./bighydro-dashboard/data/meta.json', d => d.fetched, 36],
-  dam:   ['./dam-isp1-dashboard/data/meta.json', d => d.last_update, 30, d => d.next_update]   // 4ο: επόμενη προγραμματισμένη ενημέρωση
+  hydro: ['./bighydro-dashboard/data/meta.json', d => d.fetched, 36]
 };
 const UPD = {};   // κλειδί → Date
 const NEXT = {};  // κλειδί → Date της επόμενης προγραμματισμένης ενημέρωσης (όπου υπάρχει)

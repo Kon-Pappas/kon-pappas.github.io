@@ -1,7 +1,7 @@
 {
   "name": "Greek Energy Market Hub",
   "short_name": "Greek Energy",
-  "description": "Independent analytics of the Greek electricity and gas markets from public ADMIE/IPTO, ENTSO-E and HEnEx data.",
+  "description": "Independent analytics of the Greek electricity and gas markets from public ADMIE/IPTO and ENTSO-E data.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
